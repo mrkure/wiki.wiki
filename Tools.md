@@ -1,3 +1,11 @@
-h1 { color: #2196f3; }
-h2 { color: #009688; }
 # UV
+```python
+# init project
+uv init
+uv sync
+uv add
+
+
+uvx git --init
+uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust # ekvivalent uvx
+```
