@@ -11,6 +11,9 @@ asdfaf
 <html>
 <body>
 
+'''python
+a = 5
+'''
 
 ID | Projekt | Jazyk | Stav | Priorita | Progress
 -- | -- | -- | -- | -- | --
