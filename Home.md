@@ -10,7 +10,8 @@ asdfafdsfaf
 asdfaf
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
+
 ID | Projekt | Jazyk | Stav | Priorita | Progress
 -- | -- | -- | -- | -- | --
 001 | Copier Template | Python | In Progress | Vysoká | 75%
@@ -19,9 +20,8 @@ ID | Projekt | Jazyk | Stav | Priorita | Progress
 004 | Rust CLI Tool | Rust | Blocked | Kritická | 45%
 005 | YAML Config | YAML | Testing | Střední | 90%
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+
+
 ### asdfsf
 adfasfafsf
 
