@@ -1,9 +1,4 @@
 # 🔍 uv 
-## second
-text
-
-⚙️
-✅
 ```python
 # init project
 uv init         #✅ askfslfsdkf
