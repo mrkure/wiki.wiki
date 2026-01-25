@@ -1,6 +1,6 @@
 # uv 
 <img width="20" height="19" alt="image" src="https://github.com/user-attachments/assets/95d81bb7-bd2c-4c49-9925-1949e9b242a3" />
-
+⚙️
 ```python
 # init project
 uv init
