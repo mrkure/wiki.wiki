@@ -4,7 +4,7 @@
 
 ```python
 # init project
-uv init
+uv init # 💬 askfslfsdkf
 uv sync
 uv add
 uvx git --init
