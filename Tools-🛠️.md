@@ -11,3 +11,7 @@ uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --tru
 ```shell
 git --init
 ```
+# 🔍 copier (templating)
+```shell
+uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust
+```
