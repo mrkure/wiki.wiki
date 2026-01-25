@@ -5,7 +5,7 @@ uv init         #✅ askfslfsdkf
 uv sync
 uv add
 uvx git --init
-uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust # ekvivalent uvx
+uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust #✅ ekvivalent uvx
 ```
 # git
 ```shell
