@@ -1,3 +1,4 @@
+### clipboard remove comments
 ```python
 import time
 import pyperclip
