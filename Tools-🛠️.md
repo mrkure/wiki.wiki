@@ -3,6 +3,9 @@
 # init project
 uv init         #✅ askfslfsdkf
 uv sync
+uv sync -frozen # ignoruje pyproject, cte jen z locku
+uv sync --extra dev --extra docs --extra test 
+uv sync --all-extras
 uv add
 uvx git --init
 uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust #✅ ekvivalent uvx
