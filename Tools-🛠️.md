@@ -143,5 +143,9 @@ function ginvoke{
     }
 }
 ```
+then run any function with
+```bash
+ginvoke hello
+```
 # 🔍 .env  
 # 🔍 $PROFILE
