@@ -67,5 +67,81 @@ function New-CopierProject {
 }
 ```
 # 🔍 invoke
+To set up global invoke - create izolated venv using uv
+Create following globaltasks.py script
+```python
+from invoke import task, Collection, Program
+import textwrap
+from functools import wraps
+from enum import Enum
+
+
+class Shell(Enum):
+    cmd = " && "
+    ps = " ; "
+    bash = " ; "
+
+shell = Shell.cmd
+
+def prepare_script(text, shell=shell):
+    command  = textwrap.dedent(text).strip()
+    command = [c for c in command.splitlines() if not c.startswith("#") and c.strip()] 
+    command = shell.value.join(command)
+    if shell.name == "ps": 
+        command = f"powershell -c {command}"
+    print(command)
+    return command
+
+def log_result(f):
+    @wraps(f)
+    def wrapper(c, *args, **kwargs):
+        result = f(c, *args, **kwargs)
+
+        print(f"{' exit code ':-^40} {result.exited} {'-':-^10}")
+        stderr_clean = result.stderr.strip().replace("\n", " ")[:100]
+        print(f"{' stderr ':-^40} {stderr_clean} {'-':-^10}")
+        print(f"{' stdout ':-^40}\n{result.stdout.strip()}")
+        return result
+    return wrapper
+
+
+@task
+@log_result
+def git(c, message):
+    script = prepare_script(f"""
+
+        git --version
+        # git add .
+                            
+
+        git commit -m {message}
+        echo param je {message} hezky den
+    """)
+    return c.run(f'{script}', hide = True, warn = True)
+
+@task
+def hello(c):
+    print("Ahoj světe 👋")
+
+ns = Collection(hello, git)
+
+
+if __name__ == "__main__":
+    # Toto udělá z tvého souboru samostatnou CLI aplikaci
+    Program(namespace=ns).run()
+```
+create shell function in $profile
+```bash
+function ginvoke{
+    $python = "D:\abcd\.venv\scripts\python.exe"
+    $script = "b:\globaltasks.py" # nebo "D:\abcd\tasks.py" podle toho, kde přesně je
+    
+    if (Test-Path $script) {
+        & $python $script $args
+    } else {
+        Write-Host "Chyba: Soubor s úkoly nebyl nalezen na cestě $script" -ForegroundColor Red
+    }
+}
+```
 # 🔍 .env  
 # 🔍 $PROFILE
