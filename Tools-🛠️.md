@@ -67,7 +67,7 @@ function New-CopierProject {
 }
 ```
 # 🔍 invoke
-To set up global invoke - create izolated venv using uv
+To set up global invoke - create isolated venv using uv
 Create following globaltasks.py script
 ```python
 from invoke import task, Collection, Program
