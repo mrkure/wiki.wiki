@@ -1,11 +1,14 @@
 
-Formát | Rozlišení (px) | Běžné FPS | Typický Bitrate | Kde se s ním potkáte?
--- | -- | -- | -- | --
+Formát (Zkratka) | Rozlišení (v pixelech) | Poměr stran | Běžné FPS | Typický Bitrate (HEVC) | Barevná hloubka
+-- | -- | -- | -- | -- | --
 HD (720p) | $1280 \times 720$ | 16:9 | 24 / 25 / 30 | 2 000 – 4 000 kb/s | 8-bit (SDR)
 Full HD (1080p) | $1920 \times 1080$ | 16:9 | 24 / 25 / 30 | 4 000 – 8 000 kb/s | 8-bit (SDR)
 4K Ultra HD | $3840 \times 2160$ | 16:9 | 24 / 25 / 30 | 10 000 – 20 000 kb/s | 8-bit nebo 10-bit
 4K HDR / Dolby Vision | $3840 \times 2160$ | 16:9 | 24 / 25 / 30 | 15 000 – 30 000+ kb/s | 10-bit (HDR)
 4K Ultra-Wide | $3840 \times 1600$ | 21:9 | 24 | 6 000 – 15 000 kb/s | 8-bit nebo 10-bit
+
+Formát | Rozlišení (px) | Běžné FPS | Typický Bitrate | Kde se s ním potkáte?
+-- | -- | -- | -- | --
 8K Ultra HD | $7680 \times 4320$ | 30 / 60 | 60 – 150 Mb/s | YouTube 8K, prémiové TV, profi kamery
 4K Blu-ray (Disk) | $3840 \times 2160$ | 24 | 50 – 100 Mb/s | Nejvyšší možná kvalita pro domácí kino
 1080p Blu-ray | $1920 \times 1080$ | 24 | 20 – 40 Mb/s | Fyzické disky (starší standard)
