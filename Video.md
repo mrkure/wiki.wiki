@@ -23,6 +23,7 @@ Bitrate | Rozlišení 4K | Rozlišení Full HD | Vítěz
 10 000 kb/s | Průměrné | Špičkové (bluray kvalita) | Remíza
 20 000 kb/s | Krásné a detailní | Plýtvání daty | 4K
 
+```python
 import ffmpeg
 
 (
@@ -35,3 +36,4 @@ import ffmpeg
             acodec='copy')      # Zvuk jen zkopíruje bez překódování (šetří čas)
     .run()
 )
+```
