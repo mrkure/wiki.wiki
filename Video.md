@@ -22,3 +22,16 @@ Bitrate | Rozlišení 4K | Rozlišení Full HD | Vítěz
 5 000 kb/s | Slabé (viditelné vady) | Velmi solidní / Ostré | Full HD
 10 000 kb/s | Průměrné | Špičkové (bluray kvalita) | Remíza
 20 000 kb/s | Krásné a detailní | Plýtvání daty | 4K
+
+import ffmpeg
+
+(
+    ffmpeg
+    .input('vstup_4k.mkv')
+    .filter('scale', 1920, -1) # Sníží rozlišení na FHD při zachování poměru
+    .output('vystup_fhd.mkv', 
+            vcodec='hevc_qsv', # Použije hardware v N100
+            video_bitrate='5M', # Nastaví bitrate na 5000 kb/s
+            acodec='copy')      # Zvuk jen zkopíruje bez překódování (šetří čas)
+    .run()
+)
