@@ -19,53 +19,7 @@ example https://github.com/pawamoy/copier-pdm
 ```shell
 uv tool run --with copier-template-extensions copier copy D:\tempate D:\xx --trust
 ```
-use with poweshell to automatically generate even projectname directory
-```shell
-function New-CopierProject {
-    param (
-        [string]$TargetRoot = "D:\"
-    )
 
-    # 1. Generování náhodného dočasného názvu
-    $TempName = "temp_project_" + (Get-Random -Minimum 1000 -Maximum 9999)
-    $FullPath = Join-Path $TargetRoot $TempName
-
-    # 2. Vytvoření a přesun do adresáře
-    New-Item -ItemType Directory -Path $FullPath | Out-Null
-    Set-Location $FullPath
-
-    Write-Host "🚀 Generuji projekt v dočasné složce: $FullPath" -ForegroundColor Cyan
-
-    # 3. Spuštění Copieru (do aktuální tečky)
-    # Tady se tě Copier zeptá na project_name v dotazníku
-    uvx --with copier-template-extensions copier copy https://github.com/aa/project_template.git . --trust
-
-    # 4. Přečtení answers a přejmenování
-    $AnswersFile = Join-Path $FullPath ".copier-answers.yml"
-    
-    if (Test-Path $AnswersFile) {
-        # Vytáhneme hodnotu project_name ze souboru
-        $ProjectName = (Get-Content $AnswersFile | Select-String "project_name:").ToString().Split(":")[1].Trim()
-        
-        if ($ProjectName) {
-            $NewPath = Join-Path $TargetRoot $ProjectName
-            
-            # Návrat o úroveň výš, abychom mohli složku přejmenovat
-            Set-Location $TargetRoot
-            
-            if (Test-Path $NewPath) {
-                Write-Warning "⚠️ Složka $NewPath již existuje! Ponechávám název $TempName."
-            } else {
-                Rename-Item -Path $FullPath -NewName $ProjectName
-                Write-Host "✅ Projekt úspěšně vytvořen v: $NewPath" -ForegroundColor Green
-                Set-Location $NewPath
-            }
-        }
-    } else {
-        Write-Error "❌ Soubor .copier-answers.yml nebyl nalezen!"
-    }
-}
-```
 # 🔍 invoke
 To set up global invoke - create isolated venv using uv
 Create following globaltasks.py script
@@ -149,3 +103,41 @@ ginvoke hello
 ```
 # 🔍 .env  
 # 🔍 $PROFILE
+```shell
+function profile {
+ # open $profile in notepad
+ Start-Process notepad.exe -ArgumentList $PROFILE -WindowStyle Maximized 
+}
+function profilec {
+ # open $profile in vscode
+ Start-Process code -ArgumentList $PROFILE -WindowStyle Maximized 
+}
+function avenv {# activate .venv
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+ . .\.venv\Scripts\Activate.ps1 # fixed path here for main env
+}
+}
+function caz_set_proxies {
+ # set tool proxies for pxx
+ $env:http_proxy = "http://127.0.0.1:3129" 
+ $env:https_proxy = "http://127.0.0.1:3129" 
+ Write-Output $env:http_proxy 
+ Write-Output $env:https_proxy 
+}
+function caz_set_uv_cache_dirs {
+ # set cache and python binaries dirs 
+ $env:UV_PYTHON_INSTALL_DIR = "c:\_data\uv_cache_binary\"; 
+ $env:UV_CACHE_DIR = "c:\_data\uv_cache_packages\" 
+}
+function caz_sanitize_path {
+ # sanitize $PATH ";" symbols
+	<# replace c:\ with ;c:\ then replace ;; with ; then strip first ;#>
+	$env:PATH = $env:PATH -replace '(?<=.)([a-zA-Z]:\\)', ';$1'
+	$env:PATH = $env:PATH -replace ';;', ';'	
+	$env:PATH = $env:PATH.TrimStart(';')
+}
+function caz_set_execution_policy{
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+}
+caz_set_execution_policy
+```
