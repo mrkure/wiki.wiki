@@ -1,3 +1,7 @@
+```bash
+ffmpeg -h encoder=hevc_nvenc
+```
+
 
 Formát (Zkratka) | Rozlišení (v pixelech) | Poměr stran | Běžné FPS | Typický Bitrate (HEVC) | Barevná hloubka
 -- | -- | -- | -- | -- | --
